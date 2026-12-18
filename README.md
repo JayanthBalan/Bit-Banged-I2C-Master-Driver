@@ -37,7 +37,7 @@ components/
     └── i2c_master.c
 
 main/
-├── main.c                 # Master test application
+├── main.c                 # Master application
 └── CMakeLists.txt
 
 test/
@@ -53,27 +53,13 @@ docs/
 ## Driver API
 
 ```c
-esp_err_t i2c_master_init(i2c_master_bb_t *dev,
-                          gpio_num_t sda,
-                          gpio_num_t scl,
-                          uint32_t i2c_freq);
+esp_err_t i2c_master_init(i2c_master_bb_t *dev, gpio_num_t sda, gpio_num_t scl, uint32_t i2c_freq);
 
-esp_err_t i2c_master_wr(i2c_master_bb_t *dev,
-                        uint8_t addr,
-                        const uint8_t *data,
-                        size_t len);
+esp_err_t i2c_master_wr(i2c_master_bb_t *dev, uint8_t addr, const uint8_t *data, size_t len);
 
-esp_err_t i2c_master_rd(i2c_master_bb_t *dev,
-                        uint8_t addr,
-                        uint8_t *data,
-                        size_t len);
+esp_err_t i2c_master_rd(i2c_master_bb_t *dev, uint8_t addr, uint8_t *data, size_t len);
 
-esp_err_t i2c_master_wr_rd(i2c_master_bb_t *dev,
-                           uint8_t addr,
-                           const uint8_t *wdata,
-                           size_t wlen,
-                           uint8_t *rdata,
-                           size_t rlen);
+esp_err_t i2c_master_wr_rd(i2c_master_bb_t *dev, uint8_t addr, const uint8_t *wdata, size_t wlen, uint8_t *rdata, size_t rlen);
 
 bool i2c_master_bus_check(i2c_master_bb_t *dev);
 esp_err_t i2c_master_bus_recover(i2c_master_bb_t *dev);
